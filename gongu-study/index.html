@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>공구 스터디 🤍</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--ink:#1d1d1f;--sub:#6e6e73;--line:#ececef;--soft:#f7f7f9;}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 20px 72px}
+  header h1{font-size:30px;margin:0 0 8px;letter-spacing:-.02em}
+  header p{margin:0;color:var(--sub);font-size:15px;line-height:1.6}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--sub)}
+  .pill b{color:var(--ink);font-weight:600}
+  h2{font-size:18px;margin:44px 0 14px;letter-spacing:-.01em}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .step{border:1px solid var(--line);border-radius:14px;padding:16px}
+  .step .n{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .step .t{font-weight:600;font-size:15px;margin-bottom:4px}
+  .step .d{font-size:13px;color:var(--sub);line-height:1.5}
+  .note{margin-top:12px;font-size:13px;color:var(--sub);background:var(--soft);border-radius:10px;padding:10px 14px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+  .who{display:flex;align-items:center;justify-content:space-between}
+  .name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .status{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .s-todo{background:#f0f0f2;color:#6e6e73}
+  .s-doing{background:#e6f0ff;color:#1f5fd1}
+  .s-done{background:#e5f6ea;color:#1d8a46}
+  .goal-label{font-size:12px;color:var(--sub)}
+  .goal{font-size:16px;font-weight:600;line-height:1.45;margin-top:2px}
+  .goal.empty{color:#b0b0b5;font-weight:500}
+  details{border-top:1px solid var(--line);padding-top:10px}
+  summary{cursor:pointer;font-size:13px;color:var(--sub);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"＋ ";}
+  details[open] summary::before{content:"－ ";}
+  .block{margin-top:10px}
+  .block h4{margin:0 0 4px;font-size:12px;color:var(--sub);font-weight:600}
+  .block ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+  .result{font-size:13px;background:var(--soft);border-radius:10px;padding:8px 12px}
+  .result.empty{color:#b0b0b5}
+  .shared{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .shared .row{display:flex;gap:12px;padding:14px 16px;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+  .shared .row:first-child{border-top:none}
+  .tag{font-size:12px;color:var(--sub);white-space:nowrap}
+  .empty-box{padding:22px;text-align:center;color:#b0b0b5;font-size:14px}
+  .how{font-size:14px;line-height:1.8;color:var(--sub)}
+  .how b{color:var(--ink)}
+  footer{margin-top:56px;font-size:12px;color:#b0b0b5;text-align:center}
+  @media (max-width:680px){
+    .steps,.cards{grid-template-columns:1fr}
+    header h1{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>공구 스터디 🤍</h1>
+    <p>2주에 한 번, 넷이 모여 배운 걸 나누고<br>각자 <b>'이건 한번 해봐야겠다!'</b> 하나씩 들고 가는 자리</p>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <h2>이렇게 이야기해요</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><div class="t">지난 회고</div><div class="d">어떤 시도를 했고, 잘된 점과 아쉬웠던 점</div></div>
+    <div class="step"><div class="n">02</div><div class="t">성과·인사이트</div><div class="d">반응 좋았던 시도와 그 과정에서 배운 점</div></div>
+    <div class="step"><div class="n">03</div><div class="t">2주 목표</div><div class="d">다음 모임 전까지 해볼 일 하나</div></div>
+  </div>
+  <div class="note">💡 매출·수량 숫자는 안 적어도 돼요. 비율·시간대·방법만으로도 충분히 배워 갈 수 있어요.</div>
+
+  <h2>🎯 각자의 2주 목표</h2>
+  <div class="cards" id="cards"></div>
+
+  <h2>🔗 같이 쓰는 칸</h2>
+  <div class="shared" id="shared"></div>
+
+  <h2>업데이트는 이렇게</h2>
+  <div class="how">
+    목표·회고·결과를 <b>단톡방에 한 줄로</b> 보내 주세요. 제가 모아서 이 페이지에 올릴게요 :)<br>
+    예) "2주 목표: 오픈 전 예고 3번 해보기" · "결과: 해보니 첫날 주문이 늘었어요"
+  </div>
+
+  <footer id="updated"></footer>
+</div>
+
+<script id="data" type="application/json">
+{
+  "round": "1회차",
+  "meetingDate": "",
+  "updated": "2026-12-01",
+  "people": [
+    {
+      "name": "모리녀", "color": "#e58fb0",
+      "goal": "", "status": "todo",
+      "retro": [], "insight": [], "result": ""
+    },
+    {
+      "name": "정히또", "color": "#6f9be8",
+      "goal": "", "status": "todo",
+      "retro": [], "insight": [], "result": ""
+    },
+    {
+      "name": "이솔팔레트", "color": "#a98ae0",
+      "goal": "", "status": "todo",
+      "retro": [], "insight": [], "result": ""
+    },
+    {
+      "name": "김수경", "color": "#6fbf8e",
+      "goal": "12~1월 생필품 마켓, 오픈 전 예고 일정표 짜기",
+      "status": "todo",
+      "retro": [
+        "해본 것: 의류 마켓 2차(4일) + 주문 시각으로 시간대별 회고",
+        "잘된 점: 객단가가 올라 결과가 좋아짐, 레퍼런스를 '평소 조회의 몇 배'로 골라 빌린 틀이 터짐",
+        "아쉬운 점: 새 손님이 줄었고, 마켓 중간에 올린 릴스는 효과가 약했음"
+      ],
+      "insight": [
+        "첫 1시간에 주문 약 36% → 판매는 오픈 전 예고가 만든다",
+        "마켓 중간 날엔 릴스보다 카톡 리마인드",
+        "색·사이즈 안내는 오픈 4일 전에 먼저"
+      ],
+      "result": ""
+    }
+  ],
+  "shared": []
+}
+</script>
+<script>
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ST = {todo:['시작 전','s-todo'], doing:['하는 중','s-doing'], done:['완료','s-done']};
+
+  document.getElementById('meta').innerHTML =
+    `<span class="pill"><b>${esc(D.round)}</b></span>` +
+    `<span class="pill">다음 모임 <b>${D.meetingDate ? esc(D.meetingDate) : '날짜 정하는 중'}</b></span>`;
+
+  const list = (title, arr) => arr.length
+    ? `<div class="block"><h4>${title}</h4><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+
+  document.getElementById('cards').innerHTML = D.people.map(p => {
+    const [label, cls] = ST[p.status] || ST.todo;
+    const more = list('지난 회고', p.retro) + list('인사이트', p.insight);
+    return `<div class="card">
+      <div class="who">
+        <div class="name"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</div>
+        <span class="status ${cls}">${label}</span>
+      </div>
+      <div>
+        <div class="goal-label">2주 목표</div>
+        <div class="goal ${p.goal ? '' : 'empty'}">${p.goal ? esc(p.goal) : '모임에서 정해요'}</div>
+      </div>
+      <div class="result ${p.result ? '' : 'empty'}">결과 한 줄 · ${p.result ? esc(p.result) : '2주 뒤에 채워요'}</div>
+      ${more ? `<details><summary>회고·인사이트 보기</summary>${more}</details>` : ''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('shared').innerHTML = D.shared.length
+    ? D.shared.map(s => `<div class="row"><span class="tag">${esc(s.type)} · ${esc(s.by)}</span><span>${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a>` : esc(s.text)}</span></div>`).join('')
+    : `<div class="empty-box">브랜드 연결 · 레퍼런스 계정 · 써본 도구 후기 · 질문<br>단톡방에 던져 주시면 여기 모아 둘게요</div>`;
+
+  document.getElementById('updated').textContent = `마지막 업데이트 ${D.updated}`;
+</script>
+</body>
+</html>
