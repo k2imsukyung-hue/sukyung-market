@@ -4,60 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>🎁 마피아 선물 — 오늘 라이브, 우리 계정에 넣으면?</title>
+<title>🎄 수경이가 준비한 크리스마스 선물</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#1d1d1f;--sub:#6e6e73;--line:#ececef;--soft:#f7f7f9;--pt:#ff5a5f;--pt-soft:#fff1f1;}
+  :root{--ink:#2b1d14;--sub:#7a6555;--line:#eadfce;--soft:#fbf5ea;--red:#b3262d;--red-soft:#fbe9e7;--green:#1f4d3a;--green-soft:#e8f1ea;--gold:#c9a25a;--cream:#fffaf1;}
   *{box-sizing:border-box}
-  html,body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:860px;margin:0 auto;padding:44px 18px 72px}
-  header h1{font-size:28px;margin:0 0 10px;letter-spacing:-.02em;line-height:1.35}
-  header p{margin:0;color:var(--sub);font-size:15px;line-height:1.7}
-  h2{font-size:19px;margin:44px 0 6px;letter-spacing:-.01em}
+  html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Gowun Batang',serif}
+  .hero{position:relative;min-height:440px;display:flex;align-items:flex-end;background:#1a120c url(hero.jpg) center 60%/cover no-repeat;color:#fff;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.15) 0%,rgba(20,12,6,.35) 45%,rgba(20,12,6,.85) 100%)}
+  .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 10% 20%,#fff9 50%,transparent 51%),radial-gradient(3px 3px at 30% 70%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 55% 30%,#fffa 50%,transparent 51%),radial-gradient(2px 2px at 75% 55%,#fff9 50%,transparent 51%),radial-gradient(3px 3px at 90% 15%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 45% 85%,#fff9 50%,transparent 51%);background-size:420px 420px;animation:snow 14s linear infinite}
+  @keyframes snow{from{background-position:0 0}to{background-position:60px 420px}}
+  .hero-in{position:relative;max-width:860px;width:100%;margin:0 auto;padding:40px 22px 34px}
+  .from{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .hero h1{font-family:'Gowun Batang',serif;font-size:34px;line-height:1.35;margin:0 0 12px;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+  .hero p{margin:0;font-size:15px;line-height:1.75;color:#f4ece0}
+  .credit{position:absolute;right:12px;bottom:8px;font-size:11px;color:#ffffffaa}
+  .credit a{color:inherit}
+  .ribbon{height:12px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 20px,var(--green) 20px 34px,#fff 34px 40px)}
+  .wrap{max-width:860px;margin:0 auto;padding:10px 18px 72px}
+  h2{font-family:'Gowun Batang',serif;font-size:22px;margin:46px 0 6px;color:var(--green)}
   .h2sub{color:var(--sub);font-size:14px;margin:0 0 14px}
   .core{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .core div{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6}
+  .core div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6}
   .core b{display:block;font-size:15px;margin-bottom:2px}
-  .core .n{color:var(--pt);font-weight:700;margin-right:4px}
+  .core .n{color:var(--red);font-weight:700;margin-right:4px}
+  .tablebox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 12px}
   table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  tr:last-child td{border-bottom:0}
   th{color:var(--sub);font-weight:500;font-size:13px}
   td a{color:var(--ink)}
-  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--pt-soft);color:var(--pt);font-weight:600;white-space:nowrap}
-  details{border:1px solid var(--line);border-radius:16px;margin:10px 0;background:#fff}
-  summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--red-soft);color:var(--red);font-weight:600;white-space:nowrap;margin:1px 0}
+  .tag:nth-child(2){background:var(--green-soft);color:var(--green)}
+  details{position:relative;border:1px solid var(--line);border-radius:18px;margin:14px 0;background:#fff;box-shadow:0 2px 0 var(--line);overflow:hidden}
+  details:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+  details:nth-of-type(even):before{background:var(--green)}
+  summary{cursor:pointer;list-style:none;padding:16px 18px 16px 22px;display:flex;align-items:center;gap:12px}
   summary::-webkit-details-marker{display:none}
-  summary .emo{font-size:26px}
+  summary .emo{font-size:26px;width:46px;height:46px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
   summary .who{flex:1}
   summary .who b{font-size:16px}
+  summary .who a{color:var(--sub);font-size:13px;text-decoration:none}
   summary .who span{display:block;color:var(--sub);font-size:13px;margin-top:2px}
-  summary .arrow{color:var(--sub);font-size:13px}
-  details[open] summary .arrow{transform:rotate(180deg)}
-  .body{padding:0 18px 18px}
-  .lbl{font-size:13px;font-weight:700;color:var(--sub);margin:16px 0 6px}
+  summary .arrow{font-size:12px;color:#fff;background:var(--red);border-radius:999px;padding:5px 10px;white-space:nowrap}
+  details:nth-of-type(even) summary .arrow{background:var(--green)}
+  details[open] summary .arrow{opacity:.55}
+  .body{padding:0 18px 20px 22px}
+  .lbl{font-size:13px;font-weight:700;color:var(--green);margin:16px 0 6px}
   .hits{margin:0;padding:0;list-style:none}
   .hits li{font-size:14px;line-height:1.6;padding:4px 0}
-  .hits .v{display:inline-block;min-width:58px;font-weight:700}
+  .hits .v{display:inline-block;min-width:58px;font-weight:700;color:var(--red)}
   .praise{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7}
   .rule{font-size:14px;line-height:1.7;margin:4px 0}
-  .rule b{color:var(--pt)}
-  .idea{border-left:3px solid var(--pt);padding:6px 0 6px 12px;margin:10px 0;font-size:14px;line-height:1.7}
+  .rule b{color:var(--red)}
+  .idea{background:var(--cream);border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.7}
   .idea .t{font-weight:700;font-size:15px}
-  .idea .hook{display:inline-block;background:var(--pt-soft);border-radius:8px;padding:2px 8px;margin:4px 0;font-size:13.5px}
-  .note{color:var(--sub);font-size:13px;line-height:1.6;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
-  @media (max-width:640px){.core{grid-template-columns:1fr}.hide-m{display:none}header h1{font-size:24px}}
+  .idea .t:before{content:"🎁 "}
+  .idea .hook{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin:4px 0;font-size:13.5px}
+  .note{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;font-size:14.5px;line-height:1.85;text-align:center;font-family:'Gowun Batang',serif}
+  .note small{display:block;margin-top:12px;font-family:Pretendard,sans-serif;font-size:12px;color:var(--sub);line-height:1.6}
+  @media (max-width:640px){.core{grid-template-columns:1fr}.hide-m{display:none}.hero{min-height:380px}.hero h1{font-size:27px}}
 </style>
 </head>
 <body>
+<div class="hero">
+  <div class="snow"></div>
+  <div class="hero-in">
+    <span class="from">🎄 From. 수경</span>
+    <h1>수경이가 준비한<br>크리스마스 선물 🎁</h1>
+    <p>12/7 경현님 월요 라이브를 우리 마피아 12명 계정에 하나씩 대어 봤어요.<br>
+    각자 제일 잘 된 영상에서 출발한 아이디어, 2개씩 포장해 왔어요 🤍</p>
+  </div>
+  <span class="credit">Photo · <a href="https://unsplash.com/photos/5otFhoj1eck">Vidar Nordli-Mathisen</a> / Unsplash</span>
+</div>
+<div class="ribbon"></div>
 <div class="wrap">
-
-<header>
-  <h1>🎁 오늘 라이브,<br>우리 마피아 계정에 넣으면?</h1>
-  <p>12/7 경현님 월요 라이브에서 나온 이야기를 우리 12명 계정에 하나씩 대어 봤어요.<br>
-  각자 제일 잘 된 영상에서 출발해서, 바로 찍어 볼 만한 아이디어 2개씩 담았어요 🤍</p>
-</header>
-
-<h2>📌 오늘 라이브, 이것만</h2>
+<h2>⭐ 오늘 라이브, 이것만</h2>
 <p class="h2sub">아이디어마다 아래 번호가 붙어 있어요</p>
 <div class="core">
   <div><span class="n">①</span><b>신뢰가 먼저</b>내돈내산으로 쌓는다. 한 달에 10개는 사 보기.</div>
@@ -72,7 +96,7 @@
 
 <h2>👀 한눈에 보기</h2>
 <p class="h2sub">팔로워·조회수는 12/7 기준, 릴스 탭 최근 28개에서 봤어요</p>
-<table>
+<div class="tablebox"><table>
   <tr><th>누구</th><th class="hide-m">팔로워</th><th>최고 영상</th><th>딱 맞는 라이브 포인트</th></tr>
   <tr><td><b>세이</b> 세희</td><td class="hide-m">7.4만</td><td>제육볶음 217만</td><td><span class="tag">② 숫자</span> <span class="tag">⑧ 현장</span></td></tr>
   <tr><td><b>칼잡이맘</b> 선하</td><td class="hide-m">7.1만</td><td>생새우 355만</td><td><span class="tag">⑧ 현장</span> <span class="tag">② 숫자</span></td></tr>
@@ -86,14 +110,14 @@
   <tr><td><b>찬희</b></td><td class="hide-m">2.9만</td><td>"엄마, 회사 가지 마" 106만</td><td><span class="tag">⑥ 나</span> <span class="tag">⑤ 첫 장면</span></td></tr>
   <tr><td><b>더 원장</b> 유진</td><td class="hide-m">1만</td><td>근로계약서 25만</td><td><span class="tag">② 숫자</span> <span class="tag">⑥ 나</span></td></tr>
   <tr><td><b>따승이네</b> 다영</td><td class="hide-m">1.3만</td><td>남편 몰래 데이트 402만</td><td><span class="tag">⑦ 터진 것</span> <span class="tag">① 신뢰</span></td></tr>
-</table>
+</table></div>
 
-<h2>🎁 한 사람씩</h2>
-<p class="h2sub">이름을 누르면 펼쳐져요</p>
+<h2>🎁 한 사람씩, 선물 열어 보기</h2>
+<p class="h2sub">이름을 누르면 선물이 열려요</p>
 
 <!-- 세이 -->
 <details>
-<summary><span class="emo">👩🏻‍🍳</span><span class="who"><b>세이 · 세희 님</b> <a href="https://instagram.com/say_recipe">@say_recipe</a><span>요리를 쉽게 하는 언니 · 7.4만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">👩🏻‍🍳</span><span class="who"><b>세이 · 세희 님</b> <a href="https://instagram.com/say_recipe">@say_recipe</a><span>요리를 쉽게 하는 언니 · 7.4만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -116,7 +140,7 @@
 
 <!-- 칼잡이맘 -->
 <details>
-<summary><span class="emo">🐟</span><span class="who"><b>칼잡이맘 · 선하 님</b> <a href="https://instagram.com/kaljabi_mom">@kaljabi_mom</a><span>(전)5성급 호텔 셰프 엄마의 집밥 · 7.1만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🐟</span><span class="who"><b>칼잡이맘 · 선하 님</b> <a href="https://instagram.com/kaljabi_mom">@kaljabi_mom</a><span>(전)5성급 호텔 셰프 엄마의 집밥 · 7.1만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -139,7 +163,7 @@
 
 <!-- 해보자쿡 -->
 <details>
-<summary><span class="emo">🍳</span><span class="who"><b>해보자쿡 · 예린 님</b> <a href="https://instagram.com/haeboja_cook">@haeboja_cook</a><span>신혼 집밥, 식비절약 · 3.6만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🍳</span><span class="who"><b>해보자쿡 · 예린 님</b> <a href="https://instagram.com/haeboja_cook">@haeboja_cook</a><span>신혼 집밥, 식비절약 · 3.6만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -163,7 +187,7 @@
 
 <!-- 반짝맘 -->
 <details>
-<summary><span class="emo">🏥</span><span class="who"><b>반짝맘 · 은정 님</b> <a href="https://instagram.com/banzacmom_care">@banzacmom_care</a><span>대학병원 10년차 간호사의 건강육아 · 3.3만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🏥</span><span class="who"><b>반짝맘 · 은정 님</b> <a href="https://instagram.com/banzacmom_care">@banzacmom_care</a><span>대학병원 10년차 간호사의 건강육아 · 3.3만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -187,7 +211,7 @@
 
 <!-- 해이언니 -->
 <details>
-<summary><span class="emo">🔥</span><span class="who"><b>해이언니 · 해이 님</b> <a href="https://instagram.com/hay_unnie">@hay_unnie</a><span>44살에 넷째 낳은 4남매 엄마 · My ondo° 대표 · 2.6만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🔥</span><span class="who"><b>해이언니 · 해이 님</b> <a href="https://instagram.com/hay_unnie">@hay_unnie</a><span>44살에 넷째 낳은 4남매 엄마 · My ondo° 대표 · 2.6만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -210,7 +234,7 @@
 
 <!-- 쑤언니 -->
 <details>
-<summary><span class="emo">🗣️</span><span class="who"><b>쑤언니 · 수연 님</b> <a href="https://instagram.com/growwell.soo">@growwell.soo</a><span>언어재활사 1급 · 아동발달 전문가 엄마 · 9천</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🗣️</span><span class="who"><b>쑤언니 · 수연 님</b> <a href="https://instagram.com/growwell.soo">@growwell.soo</a><span>언어재활사 1급 · 아동발달 전문가 엄마 · 9천</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -233,7 +257,7 @@
 
 <!-- 리니맘 -->
 <details>
-<summary><span class="emo">🎀</span><span class="who"><b>리니맘 · 지민 님</b> <a href="https://instagram.com/rrini__mum">@rrini__mum</a><span>대기업 7년차 품질관리 엄마 · 2.5천</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🎀</span><span class="who"><b>리니맘 · 지민 님</b> <a href="https://instagram.com/rrini__mum">@rrini__mum</a><span>대기업 7년차 품질관리 엄마 · 2.5천</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -257,7 +281,7 @@
 
 <!-- 이솔팔레트 -->
 <details>
-<summary><span class="emo">💄</span><span class="who"><b>이솔팔레트 · 솔이 님</b> <a href="https://instagram.com/isol_palette_">@isol_palette_</a><span>화장품 100개 넘게 만든 뷰티 전문가 · 8.9만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">💄</span><span class="who"><b>이솔팔레트 · 솔이 님</b> <a href="https://instagram.com/isol_palette_">@isol_palette_</a><span>화장품 100개 넘게 만든 뷰티 전문가 · 8.9만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -281,7 +305,7 @@
 
 <!-- 라이브리유 -->
 <details>
-<summary><span class="emo">🎙️</span><span class="who"><b>라이브리유 · 유리 님</b> <a href="https://instagram.com/live.in.liyou">@live.in.liyou</a><span>패션 16년, 라이브하는 리유 · 4.7만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🎙️</span><span class="who"><b>라이브리유 · 유리 님</b> <a href="https://instagram.com/live.in.liyou">@live.in.liyou</a><span>패션 16년, 라이브하는 리유 · 4.7만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -304,7 +328,7 @@
 
 <!-- 찬희 -->
 <details>
-<summary><span class="emo">✈️</span><span class="who"><b>찬희 님</b> <a href="https://instagram.com/dorothyinseoul">@dorothyinseoul</a><span>11년차 전직 승무원 · 애 둘 맘 · 2.9만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">✈️</span><span class="who"><b>찬희 님</b> <a href="https://instagram.com/dorothyinseoul">@dorothyinseoul</a><span>11년차 전직 승무원 · 애 둘 맘 · 2.9만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -328,7 +352,7 @@
 
 <!-- 더 원장 -->
 <details>
-<summary><span class="emo">🏫</span><span class="who"><b>더 원장 · 유진 님</b> <a href="https://instagram.com/the_wonjang">@the_wonjang</a><span>13년차 원장 · 일 잘하는 여자 사장님 · 1만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🏫</span><span class="who"><b>더 원장 · 유진 님</b> <a href="https://instagram.com/the_wonjang">@the_wonjang</a><span>13년차 원장 · 일 잘하는 여자 사장님 · 1만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -352,7 +376,7 @@
 
 <!-- 따승이네 -->
 <details>
-<summary><span class="emo">🦻</span><span class="who"><b>따승이네 · 다영 님</b> <a href="https://instagram.com/warmbbu">@warmbbu</a><span>청각장애인 부부의 유쾌한 일상 · LG전자 앰버서더 · 1.3만</span></span><span class="arrow">▼</span></summary>
+<summary><span class="emo">🦻</span><span class="who"><b>따승이네 · 다영 님</b> <a href="https://instagram.com/warmbbu">@warmbbu</a><span>청각장애인 부부의 유쾌한 일상 · LG전자 앰버서더 · 1.3만</span></span><span class="arrow">열어 보기</span></summary>
 <div class="body">
   <div class="lbl">제일 잘 된 영상</div>
   <ul class="hits">
@@ -374,11 +398,13 @@
 </div>
 </details>
 
-<p class="note">
-💌 수경이 드리는 작은 선물이에요. 조회수는 12/7 각 계정 릴스 탭에서 본 숫자라 조금씩 달라질 수 있어요.<br>
-라이브 내용은 경현님 월요 라이브(12/7)를 함께 들은 메모로 정리했어요. 아이디어는 그냥 출발점이에요. 각자 결대로 바꿔서 써 주세요 ✨<br>
-크리투스의 꽃은 사람이라고 했잖아요. 우리 다 같이 27년을 한 달 먼저 살아 봐요 🤍
-</p>
+<div class="note">
+🎄 메리 크리스마스, 마피아 🎄<br>
+크리스마스의 꽃이 선물이라면, 크리투스의 꽃은 사람이래요.<br>
+우리 다 같이 27년을 한 달 먼저 살아 봐요 🤍<br>
+<b>— 수경 드림</b>
+<small>조회수는 12/7 각 계정 릴스 탭 기준이라 조금씩 달라질 수 있어요. 아이디어는 출발점일 뿐, 각자 결대로 바꿔서 써 주세요 ✨</small>
+</div>
 
 </div>
 </body>
