@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>오픈걸즈 질문 Q&amp;A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#E9D3CF;--ink:#4a1a24;--soft:#7a4b53;--line:rgba(74,26,36,.2);--field:#f4e6e2;--wine:#8a2d3e;--heart:#b0354b}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 80px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.kick{font-size:15px;color:var(--soft);margin:0 0 4px}
+h1{font:700 clamp(34px,6vw,52px)/1.05 Hahmlet,serif;margin:0;letter-spacing:-.01em}
+.live{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);margin-top:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#b8a09c}
+.dot.on{background:#3f8a5a;box-shadow:0 0 0 4px rgba(63,138,90,.18)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:15px;font-weight:600;background:transparent}
+.btn:hover{background:rgba(255,255,255,.35)}
+.btn.solid{background:var(--wine);border-color:var(--wine);color:#fff7f5}
+.btn.solid:disabled{opacity:.55;cursor:default}
+
+.compose{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.who span{font-size:15px;color:var(--soft);margin-right:4px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea{display:block;width:100%;min-height:96px;resize:vertical;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--field);font-size:17px;line-height:1.5}
+textarea::placeholder{color:#9a7177}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.hint{font-size:14px;color:var(--soft)}
+.err{color:var(--heart);font-weight:600}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 4px}
+.tabs{display:flex;gap:4px}
+.tab{min-height:40px;padding:0 14px;border-radius:999px;font-size:15px;color:var(--soft)}
+.tab[aria-pressed=true]{color:var(--ink);font-weight:700;background:rgba(255,255,255,.4)}
+.count{font-size:15px;color:var(--soft)}
+
+ol{list-style:none;margin:0;padding:0}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.no{font:700 15px/1.9 Hahmlet,serif;color:var(--soft);min-width:2.2em}
+.txt{font-size:19px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:14px;color:var(--soft)}
+.meta b{color:var(--ink);font-weight:600}
+.act{min-height:36px;padding:0 10px;border-radius:999px;font-size:14px;color:var(--soft)}
+.act:hover{background:rgba(255,255,255,.4)}
+.like.on{color:var(--heart);font-weight:700}
+.q.done .txt{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(74,26,36,.35)}
+.q.new{animation:pop 1.6s ease-out}
+@keyframes pop{0%{background:rgba(255,255,255,.7)}100%{background:transparent}}
+.sub{font:700 17px/1.3 Hahmlet,serif;margin:34px 0 0;color:var(--soft)}
+.empty{padding:48px 0;color:var(--soft);font-size:18px}
+
+.qr{display:none;align-items:center;gap:14px;font-size:15px;color:var(--soft)}
+.qr div{background:var(--field);padding:6px;border-radius:8px;line-height:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* 큰 화면 */
+body.big .compose{display:none}
+body.big .qr{display:flex}
+body.big .txt{font-size:clamp(22px,2.4vw,30px)}
+body.big .no{font-size:18px;line-height:1.7}
+body.big .meta{font-size:16px}
+@media(min-width:900px){body.big #list{column-count:2;column-gap:48px}body.big .q{break-inside:avoid}}
+body.big.writing .compose{display:block}
+
+@media(max-width:600px){.wrap{padding:18px 16px 80px}.txt{font-size:18px}.tools .btn{padding:0 13px}}
+@media(prefers-reduced-motion:reduce){.q.new{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="kick" id="kick">오픈걸즈 2회차 · 12월 22일</p>
+      <h1>질문 Q&amp;A</h1>
+      <div class="live"><i class="dot" id="dot"></i><span id="status">연결하는 중…</span></div>
+    </div>
+    <div class="tools">
+      <div class="qr"><div id="qrbox"></div><span>폰으로 찍으면<br>바로 질문할 수 있어요</span></div>
+      <button class="btn" id="writeBtn" hidden>질문 쓰기</button>
+      <button class="btn" id="bigBtn">큰 화면으로</button>
+      <button class="btn" id="linkBtn">링크 복사</button>
+    </div>
+  </header>
+
+  <section class="compose" aria-label="질문 올리기">
+    <div class="who" id="who"><span>누구세요?</span></div>
+    <textarea id="qtext" maxlength="400" placeholder="궁금한 거 편하게 적어 주세요. 올리면 모두의 화면에 바로 떠요."></textarea>
+    <div class="row">
+      <span class="hint" id="hint">Enter로 올리기 · 줄바꿈은 Shift+Enter</span>
+      <button class="btn solid" id="sendBtn">질문 올리기</button>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-s="new" aria-pressed="true">최신순</button>
+      <button class="tab" data-s="like" aria-pressed="false">공감순</button>
+      <button class="tab" data-s="old" aria-pressed="false">올린 순서</button>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="count" id="count"></span>
+      <button class="act" id="copyBtn">질문 전부 복사</button>
+    </div>
+  </div>
+
+  <ol id="list"></ol>
+  <div id="doneWrap" hidden><p class="sub">답변 끝난 질문</p><ol id="doneList"></ol></div>
+  <p class="empty" id="empty">아직 질문이 없어요. 첫 질문을 올려 주세요.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NAMES=['모리녀','정히또','이솔팔레트','김수경'];
+const params=new URLSearchParams(location.search);
+const room=(params.get('r')||'2').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'2';
+const TOPIC='openggirls-qna-x7k2p9m4-r'+room;
+const API='https://ntfy.sh/'+TOPIC;
+if(room!=='2') $('kick').textContent='오픈걸즈 · 질문방 '+room;
+
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+let dev=store.get('ogqna-dev'); if(!dev){dev=rid();store.set('ogqna-dev',dev)}
+let me=store.get('ogqna-name')||'';
+let sort='new';
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q=new Map(), seen=new Set(), orphan={}, shown=new Set();
+let first=true;
+
+function apply(ev,ts){
+  if(!ev||typeof ev!=='object'||!ev.e||seen.has(ev.e))return false;
+  seen.add(ev.e);
+  const id=String(ev.id||'');
+  if(ev.k==='q'){
+    if(Q.has(id))return false;
+    const text=String(ev.t||'').trim().slice(0,400); if(!text)return false;
+    Q.set(id,{id,t:text,n:String(ev.n||'').slice(0,20),d:String(ev.d||''),ts:Number(ts)||Date.now()/1000,likes:new Set(),done:false,gone:false});
+    (orphan[id]||[]).forEach(([o,t])=>{seen.delete(o.e);apply(o,t)}); delete orphan[id];
+    return true;
+  }
+  const q=Q.get(id);
+  if(!q){(orphan[id]=orphan[id]||[]).push([ev,ts]);return false}
+  if(ev.k==='like'){ev.v?q.likes.add(String(ev.d)):q.likes.delete(String(ev.d))}
+  else if(ev.k==='done'){q.done=!!ev.v}
+  else if(ev.k==='del'){if(String(ev.d)===q.d)q.gone=true}
+  return true;
+}
+
+const timeOf=ts=>{const d=new Date(ts*1000);return d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})};
+
+function row(q,n){
+  const liked=q.likes.has(dev), mine=q.d===dev;
+  const fresh=!first&&!shown.has(q.id); shown.add(q.id);
+  return `<li class="q${q.done?' done':''}${fresh?' new':''}" data-id="${esc(q.id)}">
+    <span class="no">Q${n}</span>
+    <p class="txt">${esc(q.t)}</p>
+    <div class="meta">
+      <span><b>${esc(q.n||'이름 없이')}</b> · ${esc(timeOf(q.ts))}</span>
+      <button class="act like${liked?' on':''}" data-a="like" aria-pressed="${liked}">${liked?'♥':'♡'} 공감 ${q.likes.size||''}</button>
+      <button class="act" data-a="done">${q.done?'답변 전으로 되돌리기':'답변 완료'}</button>
+      ${mine?'<button class="act" data-a="del">지우기</button>':''}
+    </div>
+  </li>`;
+}
+
+function render(){
+  const all=[...Q.values()].filter(q=>!q.gone).sort((a,b)=>a.ts-b.ts);
+  const num=new Map(all.map((q,i)=>[q.id,i+1]));
+  const by={new:(a,b)=>b.ts-a.ts,old:(a,b)=>a.ts-b.ts,like:(a,b)=>b.likes.size-a.likes.size||b.ts-a.ts}[sort];
+  const open=all.filter(q=>!q.done).sort(by), done=all.filter(q=>q.done).sort(by);
+  $('list').innerHTML=open.map(q=>row(q,num.get(q.id))).join('');
+  $('doneList').innerHTML=done.map(q=>row(q,num.get(q.id))).join('');
+  $('doneWrap').hidden=!done.length;
+  $('empty').hidden=!!all.length;
+  $('count').textContent=all.length?`질문 ${all.length}개${done.length?` · 답변 ${done.length}`:''}`:'';
+}
+
+let timer=0; const later=()=>{clearTimeout(timer);timer=setTimeout(render,60)};
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
+
+async function post(ev){
+  ev.e=rid();
+  const r=await fetch(API,{method:'POST',body:JSON.stringify(ev)});
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json().catch(()=>null);
+  apply(ev,j&&j.time); render();
+}
+
+/* 실시간 연결 */
+function setLive(on,msg){$('dot').classList.toggle('on',on);$('status').textContent=msg}
+function handle(raw){
+  let m; try{m=JSON.parse(raw)}catch(e){return}
+  if(m.event==='open'){setLive(true,'실시간으로 보는 중');return}
+  if(m.event!=='message')return;
+  let ev; try{ev=JSON.parse(m.message)}catch(e){return}
+  if(apply(ev,m.time))later();
+}
+let es;
+function connect(){
+  if(!('EventSource' in window)){setLive(false,'이 브라우저는 실시간이 안 돼요. 크롬으로 열어 주세요');return}
+  es=new EventSource(API+'/sse?since=all');
+  es.onopen=()=>setLive(true,'실시간으로 보는 중');
+  es.onmessage=e=>handle(e.data);
+  es.addEventListener('open',e=>handle(e.data));
+  es.onerror=()=>setLive(false,'다시 연결하는 중…');
+}
+connect();
+setTimeout(()=>{first=false},2500);
+render();
+
+/* 이름 고르기 */
+function drawWho(){
+  const opts=[...NAMES,''];
+  $('who').innerHTML='<span>누구세요?</span>'+opts.map(n=>`<button class="chip" data-n="${esc(n)}" aria-pressed="${me===n}">${n?esc(n):'이름 없이'}</button>`).join('');
+}
+drawWho();
+$('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;me=b.dataset.n;store.set('ogqna-name',me);drawWho()});
+
+/* 질문 올리기 */
+async function send(){
+  const box=$('qtext'), text=box.value.trim(), btn=$('sendBtn');
+  if(!text){box.focus();return}
+  btn.disabled=true; btn.textContent='올리는 중…'; $('hint').className='hint';
+  try{
+    await post({k:'q',id:rid(),t:text,n:me,d:dev});
+    box.value=''; try{localStorage.removeItem('ogqna-draft')}catch(e){}
+    $('hint').textContent='올렸어요! 모두의 화면에 떴어요.';
+    if(document.body.classList.contains('writing'))document.body.classList.remove('writing');
+  }catch(e){
+    $('hint').textContent='안 올라갔어요. 인터넷 확인하고 한 번 더 눌러 주세요.'; $('hint').className='hint err';
+  }
+  btn.disabled=false; btn.textContent='질문 올리기';
+}
+$('sendBtn').addEventListener('click',send);
+$('qtext').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send()}});
+const draft=store.get('ogqna-draft'); if(draft)$('qtext').value=draft;
+$('qtext').addEventListener('input',e=>store.set('ogqna-draft',e.target.value));
+
+/* 공감·답변 완료·지우기 */
+function onAct(e){
+  const b=e.target.closest('[data-a]'); if(!b)return;
+  const id=b.closest('.q').dataset.id, q=Q.get(id); if(!q)return;
+  const a=b.dataset.a; let ev;
+  if(a==='like')ev={k:'like',id,d:dev,v:!q.likes.has(dev)};
+  if(a==='done')ev={k:'done',id,v:!q.done};
+  if(a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요?';setTimeout(()=>{b.dataset.sure='';b.textContent='지우기'},3000);return}ev={k:'del',id,d:dev}}
+  post(ev).catch(()=>toast('안 됐어요. 한 번 더 눌러 주세요'));
+}
+$('list').addEventListener('click',onAct);
+$('doneList').addEventListener('click',onAct);
+
+/* 정렬 */
+document.querySelector('.tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab'); if(!b)return; sort=b.dataset.s;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t===b)); render();
+});
+
+/* 큰 화면 */
+const link=location.origin+location.pathname+(room!=='2'?'?r='+room:'');
+let qrDone=false;
+function setBig(on){
+  document.body.classList.toggle('big',on); document.body.classList.remove('writing');
+  $('bigBtn').textContent=on?'원래 화면으로':'큰 화면으로'; $('writeBtn').hidden=!on;
+  if(on&&!qrDone&&window.QRCode){qrDone=true;new QRCode($('qrbox'),{text:link,width:96,height:96,colorDark:'#4a1a24',colorLight:'#f4e6e2'})}
+}
+$('bigBtn').addEventListener('click',()=>setBig(!document.body.classList.contains('big')));
+$('writeBtn').addEventListener('click',()=>{document.body.classList.toggle('writing');if(document.body.classList.contains('writing'))$('qtext').focus()});
+if(params.get('big')==='1')addEventListener('load',()=>setBig(true));
+
+/* 복사 */
+async function copy(text,ok){
+  try{await navigator.clipboard.writeText(text);toast(ok)}
+  catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(ok)}catch(_){toast('복사가 안 돼요')}t.remove()}
+}
+$('linkBtn').addEventListener('click',()=>copy(link,'링크 복사했어요. 단톡·구글밋 채팅에 붙여 넣으세요'));
+$('copyBtn').addEventListener('click',()=>{
+  const all=[...Q.values()].filter(q=>!q.gone).sort((a,b)=>a.ts-b.ts);
+  if(!all.length){toast('아직 질문이 없어요');return}
+  const text=all.map((q,i)=>`Q${i+1}. ${q.t}\n— ${q.n||'이름 없이'} · ${timeOf(q.ts)}${q.likes.size?` · 공감 ${q.likes.size}`:''}${q.done?' · 답변 완료':''}`).join('\n\n');
+  copy(text,`질문 ${all.length}개 복사했어요`);
+});
+}
+</script>
+</body>
+</html>
