@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>오픈걸즈 질문·아이디어</title>
+<title>오픈걸즈 2회차 노트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=Gaegu:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#E9D3CF;--ink:#4a1a24;--soft:#7a4b53;--line:rgba(74,26,36,.2);--field:#f6eae6;--wine:#8a2d3e;--heart:#c23a55;--gold:#d9a21b}
@@ -101,6 +101,40 @@ body.big .meta{font-size:15px}
 
 @media(max-width:600px){.wrap{padding:16px 14px 30px}.txt{font-size:19px}.react button{width:44px;height:44px;font-size:24px}}
 @media(prefers-reduced-motion:reduce){.card.new,.card.new::after,.dot.on{animation:none}.fl{animation-duration:1.2s}.card{transform:none}.news{transition:none}}
+
+/* 페이지 전환 */
+.views{position:sticky;top:0;z-index:30;display:flex;gap:6px;padding:10px 0;margin:0 0 8px;background:var(--bg);overflow-x:auto}
+.views button{flex:none;min-height:46px;padding:0 18px;border-radius:999px;font-size:16px;font-weight:700;color:var(--soft);border:1.5px solid var(--line)}
+.views button[aria-pressed=true]{background:var(--ink);color:#fff3f0;border-color:var(--ink)}
+body:not([data-v=qa]) #bigBtn,body:not([data-v=qa]) #writeBtn{display:none}
+.news{cursor:pointer}
+.lead{color:var(--soft);margin:4px 0 18px;font-size:16px}
+.end{justify-content:flex-end}
+
+/* 줄 공책 */
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:26px 22px;align-items:start}
+.note{--lh:36px;position:relative;background:#fffdf7;border-radius:6px 6px 14px 14px;padding:36px 18px 18px 58px;box-shadow:0 1px 0 rgba(74,26,36,.06),0 16px 30px -18px rgba(74,26,36,.55)}
+.note::before{content:"";position:absolute;top:12px;left:24px;right:24px;height:12px;background:radial-gradient(circle,var(--bg) 0 5px,transparent 6px) 0 0/30px 12px repeat-x}
+.note::after{content:"";position:absolute;top:30px;bottom:0;left:44px;width:2px;background:rgba(214,92,104,.4)}
+.nhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 6px -30px}
+.tape{display:inline-block;background:var(--c);font:700 24px/1.2 Gaegu,cursive;padding:4px 16px;transform:rotate(-2deg);box-shadow:0 2px 6px -2px rgba(74,26,36,.3)}
+.mine{font-size:13px;font-weight:700;background:var(--ink);color:#fff3f0;padding:3px 10px;border-radius:999px}
+.st{margin-left:auto;font-size:13px;color:#8a7f86}
+.st.bad{color:var(--heart);font-weight:700}
+.lbl{display:block;font-size:15px;font-weight:800;color:var(--ink);margin:14px 0 2px}
+textarea.line{display:block;width:100%;min-height:0;resize:none;overflow:hidden;border:0;border-radius:0;padding:0 4px;background:transparent repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),rgba(96,132,178,.32) calc(var(--lh) - 1px) var(--lh));background-attachment:local;font:22px/var(--lh) Gaegu,Pretendard,cursive;color:#2b2140}
+textarea.line:focus{outline:none;background-color:rgba(255,236,170,.22)}
+textarea.line::placeholder{color:#b9abb1}
+.note.bump .tape{animation:wig .6s}
+@keyframes wig{25%{transform:rotate(3deg) scale(1.08)}60%{transform:rotate(-4deg)}}
+.itabs{display:flex;flex-wrap:wrap;gap:6px;padding-left:18px}
+.itab{min-height:48px;padding:0 18px;border-radius:14px 14px 0 0;background:var(--c);font:700 21px/1 Gaegu,cursive;opacity:.55;transform:translateY(6px);transition:transform .15s,opacity .15s}
+.itab[aria-pressed=true]{opacity:1;transform:none;box-shadow:0 -5px 10px -7px rgba(74,26,36,.45)}
+.diary{max-width:860px}
+.date{font:700 23px/var(--lh) Gaegu,cursive;margin:0 0 4px;color:var(--soft)}
+.dday{display:inline-block;margin-left:8px;font:800 13px/1 Pretendard,sans-serif;background:var(--wine);color:#fff;padding:5px 10px;border-radius:999px;vertical-align:middle}
+@media(max-width:600px){.note{padding:34px 12px 14px 40px}.note::after{left:28px}.note::before{left:14px;right:14px}.nhead{margin-left:-16px}textarea.line{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.note.bump .tape{animation:none}.itab{transition:none}}
 </style>
 </head>
 <body>
@@ -108,7 +142,7 @@ body.big .meta{font-size:15px}
   <header>
     <div>
       <p class="kick" id="kick">오픈걸즈 2회차 · 12월 22일</p>
-      <h1>질문 &amp; 아이디어</h1>
+      <h1 id="title">질문 &amp; 아이디어</h1>
       <div class="live"><span><i class="dot" id="dot"></i><b id="status">연결하는 중…</b></span><span id="people"></span></div>
     </div>
     <div class="tools">
@@ -119,6 +153,13 @@ body.big .meta{font-size:15px}
     </div>
   </header>
 
+  <nav class="views" id="views" aria-label="페이지">
+    <button data-v="qa" aria-pressed="true">💬 질문·아이디어</button>
+    <button data-v="plan" aria-pressed="false">🗒️ 액션플랜</button>
+    <button data-v="diary" aria-pressed="false">📔 100일 미래일기</button>
+  </nav>
+
+  <section class="view" id="v-qa">
   <section class="compose" aria-label="올리기">
     <div class="kinds">
       <button class="kind" data-k="q" aria-pressed="true">❓ 질문</button>
@@ -146,6 +187,20 @@ body.big .meta{font-size:15px}
   </div>
 
   <ol id="grid"></ol>
+  </section>
+
+  <section class="view" id="v-plan" hidden>
+    <p class="lead">다음 모임까지 2주, 각자 노트에 적어 주세요. 쓰는 대로 저장되고 모두에게 바로 보여요.</p>
+    <div class="notes" id="plans"></div>
+    <div class="row end"><button class="act" id="copyPlan">액션플랜 전부 복사</button></div>
+  </section>
+
+  <section class="view" id="v-diary" hidden>
+    <p class="lead">100일 뒤 2027년 4월 1일, 이미 다 이룬 나로 써 보기. 내 이름 탭을 눌러서 써요.</p>
+    <div class="itabs" id="itabs"></div>
+    <div id="diary"></div>
+    <div class="row end"><button class="act" id="copyDiary">이 일기 복사</button></div>
+  </section>
 </div>
 
 <div class="react" id="react" aria-label="반응 보내기"></div>
@@ -186,6 +241,11 @@ function onMsg(topic,buf,retained){
   const parts=topic.slice(BASE.length+1).split('/'), k=parts[0], body=buf.toString();
   if(k==='fx'){let o;try{o=JSON.parse(body)}catch(e){return}if(o.d!==dev&&FX.includes(o.e))float(o.e);return}
   if(k==='hb'){const d=safe(body);if(d){seenAt.set(d,Date.now());drawPeople()}return}
+  if(k==='plan'||k==='diary'){
+    const key=k==='plan'?`plan/${safe(parts[1])}/${safe(parts[2])}`:`diary/${safe(parts[1])}`;
+    let o; try{o=JSON.parse(body)}catch(e){return}
+    fillNote(key,o,!retained); return;
+  }
   const id=safe(parts[1]); if(!id)return;
   if(k==='q'){
     if(!body){Q.delete(id)}
@@ -268,7 +328,7 @@ function connect(tries=0){
     setLive(false,'연결이 안 돼요. 새로고침해 주세요');return;
   }
   client=mqtt.connect(BROKER,{clientId:'og_'+rid(),reconnectPeriod:2000,connectTimeout:8000,clean:true});
-  client.on('connect',()=>{client.subscribe(BASE+'/#',{qos:1});setLive(true,'실시간');beat()});
+  client.on('connect',()=>{client.subscribe(BASE+'/#',{qos:1});setLive(true,'실시간');beat();retryNotes()});
   client.on('reconnect',()=>setLive(false,'다시 연결하는 중…'));
   client.on('offline',()=>setLive(false,'다시 연결하는 중…'));
   client.on('message',(t,m,p)=>onMsg(t,m,!!(p&&p.retain)));
@@ -308,7 +368,7 @@ function drawWho(){
   $('who').innerHTML='<span>누구세요?</span>'+[...NAMES,''].map(n=>`<button class="chip" data-n="${esc(n)}" style="--c:${COLOR[n]}" aria-pressed="${me===n}">${n?esc(n):'익명'}</button>`).join('');
 }
 drawWho();
-$('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;me=b.dataset.n;store.set('ogqna-name',me);drawWho()});
+$('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;me=b.dataset.n;store.set('ogqna-name',me);drawWho();markMine()});
 
 /* 올리기 */
 async function send(){
@@ -373,12 +433,110 @@ async function copy(text,ok){
   try{await navigator.clipboard.writeText(text);toast(ok)}
   catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(ok)}catch(_){toast('복사가 안 돼요')}t.remove()}
 }
-$('linkBtn').addEventListener('click',()=>copy(link,'링크 복사했어요. 단톡·구글밋 채팅에 붙여 넣으세요'));
+$('linkBtn').addEventListener('click',()=>copy(link+(view!=='qa'?'#'+view:''),'링크 복사했어요. 단톡·구글밋 채팅에 붙여 넣으세요'));
 $('copyBtn').addEventListener('click',()=>{
   const all=[...Q.values()].sort((a,b)=>a.ts-b.ts);
   if(!all.length){toast('아직 올라온 게 없어요');return}
   const text=all.map(q=>{const n=likesOf(q.id).size,f=D.get(q.id);return `[${q.k==='i'?'아이디어':'질문'}] ${q.t}\n— ${q.n||'익명'} · ${timeOf(q.ts)}${n?` · 공감 ${n}`:''}${f?(q.k==='i'?' · 채택':' · 답변 완료'):''}`}).join('\n\n');
   copy(text,`${all.length}개 복사했어요`);
+});
+
+/* ───── 노트: 액션플랜 · 100일 미래일기 ───── */
+const PEOPLE=[['morinyeo','모리녀'],['jeonghitto','정히또'],['isolpalette','이솔팔레트'],['sukyung','김수경']];
+const PLAN_F=[
+  ['goal','🚀 다음 2주, 뭐 해 볼래?','예) 먼저 브랜드에 제안 메일 보내기',3],
+  ['ok','✅ 이러면 성공!','예) 3곳에 보내면 성공',2],
+  ['first','⭐ 내일 바로 할 한 가지','예) 보낼 브랜드 5곳 적어 두기',2]];
+const DIARY_PH='100일 뒤의 나는 이미 다 이뤘어요.\n이뤄진 것처럼 써 보세요. 브랜드, 성장, 소통, 실행, 자산, 육아, 건강, 환경…\n마지막 줄엔 오픈걸즈에게 고마운 한마디 🤍';
+const nameOf=s=>(PEOPLE.find(p=>p[0]===s)||[])[1]||'';
+const slugOf=n=>(PEOPLE.find(p=>p[1]===n)||[])[0]||'';
+const noteKey=key=>key.split('/').slice(0,2).join('/');
+const dday=(()=>{const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=Math.round((new Date(2027,3,1)-a)/864e5);return d>0?'D-'+d:d===0?'D-DAY':'D+'+(-d)})();
+
+$('plans').innerHTML=PEOPLE.map(([s,n])=>`<article class="note" data-p="plan/${s}" style="--c:${COLOR[n]}">
+  <div class="nhead"><span class="tape">${esc(n)}</span><span class="mine" data-mine="${s}" hidden>✏️ 내 노트</span><span class="st" data-st="plan/${s}"></span></div>
+  ${PLAN_F.map(([f,l,ph,r])=>`<label class="lbl" for="plan-${s}-${f}">${l}</label><textarea class="line" id="plan-${s}-${f}" data-key="plan/${s}/${f}" rows="${r}" maxlength="3000" placeholder="${esc(ph)}"></textarea>`).join('')}
+</article>`).join('');
+
+$('itabs').innerHTML=PEOPLE.map(([s,n])=>`<button class="itab" data-s="${s}" style="--c:${COLOR[n]}" aria-pressed="false">${esc(n)}</button>`).join('');
+$('diary').innerHTML=PEOPLE.map(([s,n])=>`<article class="note diary" data-p="diary/${s}" data-d="${s}" style="--c:${COLOR[n]}" hidden>
+  <div class="nhead"><span class="tape">${esc(n)}의 100일 미래일기</span><span class="mine" data-mine="${s}" hidden>✏️ 내 일기</span><span class="st" data-st="diary/${s}"></span></div>
+  <p class="date">2027년 4월 1일 목요일 <span class="dday">${dday}</span></p>
+  <label class="lbl" for="diary-${s}" style="position:absolute;left:-9999px">${esc(n)} 미래일기</label>
+  <textarea class="line" id="diary-${s}" data-key="diary/${s}" rows="16" maxlength="6000" placeholder="${esc(DIARY_PH)}"></textarea>
+</article>`).join('');
+
+function markMine(){const s=slugOf(me);document.querySelectorAll('[data-mine]').forEach(e=>e.hidden=e.dataset.mine!==s)}
+markMine();
+
+function grow(el){if(!el.offsetParent)return;el.style.height='auto';el.style.height=el.scrollHeight+'px'}
+function setSt(nk,txt,bad){document.querySelectorAll(`[data-st="${nk}"]`).forEach(e=>{e.textContent=txt;e.classList.toggle('bad',!!bad)})}
+
+const saveT={}, unsaved=new Set();
+function fillNote(key,o,live){
+  const el=document.querySelector(`textarea[data-key="${key}"]`); if(!el)return;
+  const t=String(o.t||'').slice(0,6000);
+  if(document.activeElement!==el&&!saveT[key]&&!unsaved.has(key)&&el.value!==t){
+    el.value=t; grow(el);
+    if(live&&o.by!==dev){const n=el.closest('.note');n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')}
+  }
+  if(!saveT[key]&&!unsaved.has(key))setSt(noteKey(key),'마지막 수정 '+timeOf(Number(o.ts)||Date.now()/1000));
+}
+function save(el){
+  const key=el.dataset.key; clearTimeout(saveT[key]); delete saveT[key];
+  const o={t:el.value.slice(0,6000),ts:Date.now()/1000,by:dev};
+  pub(key,JSON.stringify(o)).then(()=>{unsaved.delete(key);setSt(noteKey(key),'저장됨 ✓ '+timeOf(o.ts))})
+    .catch(()=>{unsaved.add(key);setSt(noteKey(key),'저장 대기 중 · 연결되면 자동 저장',true)});
+}
+function retryNotes(){unsaved.forEach(key=>{const el=document.querySelector(`textarea[data-key="${key}"]`);if(el)save(el)})}
+document.addEventListener('input',e=>{
+  const el=e.target; if(!el.matches||!el.matches('textarea[data-key]'))return;
+  grow(el); setSt(noteKey(el.dataset.key),'쓰는 중…');
+  clearTimeout(saveT[el.dataset.key]); saveT[el.dataset.key]=setTimeout(()=>save(el),800);
+});
+document.addEventListener('focusout',e=>{const el=e.target;if(el.matches&&el.matches('textarea[data-key]')&&saveT[el.dataset.key])save(el)});
+addEventListener('pagehide',()=>document.querySelectorAll('textarea[data-key]').forEach(el=>{if(saveT[el.dataset.key])save(el)}));
+
+/* 미래일기 탭 */
+let dsel=slugOf(me)||'morinyeo';
+function showDiary(s){
+  dsel=s;
+  document.querySelectorAll('.itab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+  document.querySelectorAll('[data-d]').forEach(a=>a.hidden=a.dataset.d!==s);
+  requestAnimationFrame(()=>grow($('diary-'+s)));
+}
+$('itabs').addEventListener('click',e=>{const b=e.target.closest('.itab');if(b)showDiary(b.dataset.s)});
+showDiary(dsel);
+
+/* 페이지 전환 */
+const VIEWS={qa:'질문 & 아이디어',plan:'2주 액션플랜',diary:'100일 미래일기'};
+let view='qa';
+function show(v){
+  if(!VIEWS[v])v='qa'; view=v; document.body.dataset.v=v;
+  for(const k in VIEWS)$('v-'+k).hidden=k!==v;
+  $('views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  $('title').textContent=VIEWS[v];
+  if(v!=='qa'&&document.body.classList.contains('big'))setBig(false);
+  requestAnimationFrame(()=>document.querySelectorAll(`#v-${v} textarea[data-key]`).forEach(grow));
+}
+$('views').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  history.replaceState(null,'',location.pathname+location.search+(b.dataset.v==='qa'?'':'#'+b.dataset.v));
+  show(b.dataset.v); scrollTo({top:0});
+});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+addEventListener('resize',()=>document.querySelectorAll(`#v-${view} textarea[data-key]`).forEach(grow));
+$('news').addEventListener('click',()=>{if(view!=='qa'){history.replaceState(null,'',location.pathname+location.search);show('qa')}});
+show(location.hash.slice(1));
+
+/* 노트 복사 */
+$('copyPlan').addEventListener('click',()=>{
+  const text=PEOPLE.map(([s,n])=>`■ ${n}\n`+PLAN_F.map(([f,l])=>`${l}\n${$(`plan-${s}-${f}`).value.trim()||'-'}`).join('\n')).join('\n\n');
+  copy(text,'액션플랜 4개 복사했어요');
+});
+$('copyDiary').addEventListener('click',()=>{
+  const t=$('diary-'+dsel).value.trim(); if(!t){toast('아직 비어 있어요');return}
+  copy(`${nameOf(dsel)}의 100일 미래일기 — 2027년 4월 1일 목요일\n\n${t}`,'일기 복사했어요');
 });
 }
 </script>
