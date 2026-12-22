@@ -122,6 +122,7 @@ body.big.writing .compose{display:block}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';document.head.appendChild(s)"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script>
 {
@@ -129,61 +130,64 @@ const $=id=>document.getElementById(id);
 const NAMES=['모리녀','정히또','이솔팔레트','김수경'];
 const params=new URLSearchParams(location.search);
 const room=(params.get('r')||'2').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'2';
-const TOPIC='openggirls-qna-x7k2p9m4-r'+room;
-const API='https://ntfy.sh/'+TOPIC;
+const BASE='openggirls/qna-x7k2p9m4/r'+room;
+const BROKER='wss://broker.hivemq.com:8884/mqtt';
 if(room!=='2') $('kick').textContent='오픈걸즈 · 질문방 '+room;
 
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const safe=s=>String(s||'').replace(/[^a-z0-9]/gi,'').slice(0,40);
 let dev=store.get('ogqna-dev'); if(!dev){dev=rid();store.set('ogqna-dev',dev)}
 let me=store.get('ogqna-name')||'';
 let sort='new';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const Q=new Map(), seen=new Set(), orphan={}, shown=new Set();
+const Q=new Map(), L=new Map(), D=new Map(), shown=new Set();
 let first=true;
+const likesOf=id=>L.get(id)||new Set();
 
-function apply(ev,ts){
-  if(!ev||typeof ev!=='object'||!ev.e||seen.has(ev.e))return false;
-  seen.add(ev.e);
-  const id=String(ev.id||'');
-  if(ev.k==='q'){
-    if(Q.has(id))return false;
-    const text=String(ev.t||'').trim().slice(0,400); if(!text)return false;
-    Q.set(id,{id,t:text,n:String(ev.n||'').slice(0,20),d:String(ev.d||''),ts:Number(ts)||Date.now()/1000,likes:new Set(),done:false,gone:false});
-    (orphan[id]||[]).forEach(([o,t])=>{seen.delete(o.e);apply(o,t)}); delete orphan[id];
-    return true;
-  }
-  const q=Q.get(id);
-  if(!q){(orphan[id]=orphan[id]||[]).push([ev,ts]);return false}
-  if(ev.k==='like'){ev.v?q.likes.add(String(ev.d)):q.likes.delete(String(ev.d))}
-  else if(ev.k==='done'){q.done=!!ev.v}
-  else if(ev.k==='del'){if(String(ev.d)===q.d)q.gone=true}
-  return true;
+/* 서버에서 온 소식 반영: q/<id> 질문 · l/<id>/<기기> 공감 · d/<id> 답변 완료 */
+function onMsg(topic,buf){
+  const parts=topic.slice(BASE.length+1).split('/'), kind=parts[0], id=safe(parts[1]);
+  if(!id)return;
+  const body=buf.toString();
+  if(kind==='q'){
+    if(!body){Q.delete(id)}
+    else{
+      let o; try{o=JSON.parse(body)}catch(e){return}
+      const t=String(o.t||'').trim().slice(0,400); if(!t)return;
+      Q.set(id,{id,t,n:String(o.n||'').slice(0,20),d:String(o.d||''),ts:Number(o.ts)||Date.now()/1000});
+    }
+  }else if(kind==='l'){
+    const who=safe(parts[2]); if(!who)return;
+    const s=L.get(id)||new Set(); body==='1'?s.add(who):s.delete(who); L.set(id,s);
+  }else if(kind==='d'){D.set(id,body==='1')}
+  else return;
+  later();
 }
 
-const timeOf=ts=>{const d=new Date(ts*1000);return d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})};
+const timeOf=ts=>new Date(ts*1000).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});
 
 function row(q,n){
-  const liked=q.likes.has(dev), mine=q.d===dev;
+  const lk=likesOf(q.id), liked=lk.has(dev), mine=q.d===dev, done=!!D.get(q.id);
   const fresh=!first&&!shown.has(q.id); shown.add(q.id);
-  return `<li class="q${q.done?' done':''}${fresh?' new':''}" data-id="${esc(q.id)}">
+  return `<li class="q${done?' done':''}${fresh?' new':''}" data-id="${esc(q.id)}">
     <span class="no">Q${n}</span>
     <p class="txt">${esc(q.t)}</p>
     <div class="meta">
       <span><b>${esc(q.n||'이름 없이')}</b> · ${esc(timeOf(q.ts))}</span>
-      <button class="act like${liked?' on':''}" data-a="like" aria-pressed="${liked}">${liked?'♥':'♡'} 공감 ${q.likes.size||''}</button>
-      <button class="act" data-a="done">${q.done?'답변 전으로 되돌리기':'답변 완료'}</button>
+      <button class="act like${liked?' on':''}" data-a="like" aria-pressed="${liked}">${liked?'♥':'♡'} 공감 ${lk.size||''}</button>
+      <button class="act" data-a="done">${done?'답변 전으로 되돌리기':'답변 완료'}</button>
       ${mine?'<button class="act" data-a="del">지우기</button>':''}
     </div>
   </li>`;
 }
 
 function render(){
-  const all=[...Q.values()].filter(q=>!q.gone).sort((a,b)=>a.ts-b.ts);
+  const all=[...Q.values()].sort((a,b)=>a.ts-b.ts);
   const num=new Map(all.map((q,i)=>[q.id,i+1]));
-  const by={new:(a,b)=>b.ts-a.ts,old:(a,b)=>a.ts-b.ts,like:(a,b)=>b.likes.size-a.likes.size||b.ts-a.ts}[sort];
-  const open=all.filter(q=>!q.done).sort(by), done=all.filter(q=>q.done).sort(by);
+  const by={new:(a,b)=>b.ts-a.ts,old:(a,b)=>a.ts-b.ts,like:(a,b)=>likesOf(b.id).size-likesOf(a.id).size||b.ts-a.ts}[sort];
+  const open=all.filter(q=>!D.get(q.id)).sort(by), done=all.filter(q=>D.get(q.id)).sort(by);
   $('list').innerHTML=open.map(q=>row(q,num.get(q.id))).join('');
   $('doneList').innerHTML=done.map(q=>row(q,num.get(q.id))).join('');
   $('doneWrap').hidden=!done.length;
@@ -191,39 +195,35 @@ function render(){
   $('count').textContent=all.length?`질문 ${all.length}개${done.length?` · 답변 ${done.length}`:''}`:'';
 }
 
-let timer=0; const later=()=>{clearTimeout(timer);timer=setTimeout(render,60)};
+let timer=0; function later(){clearTimeout(timer);timer=setTimeout(render,60)}
 
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
 
-async function post(ev){
-  ev.e=rid();
-  const r=await fetch(API,{method:'POST',body:JSON.stringify(ev)});
-  if(!r.ok)throw new Error(r.status);
-  const j=await r.json().catch(()=>null);
-  apply(ev,j&&j.time); render();
-}
-
 /* 실시간 연결 */
+let client=null;
 function setLive(on,msg){$('dot').classList.toggle('on',on);$('status').textContent=msg}
-function handle(raw){
-  let m; try{m=JSON.parse(raw)}catch(e){return}
-  if(m.event==='open'){setLive(true,'실시간으로 보는 중');return}
-  if(m.event!=='message')return;
-  let ev; try{ev=JSON.parse(m.message)}catch(e){return}
-  if(apply(ev,m.time))later();
-}
-let es;
-function connect(){
-  if(!('EventSource' in window)){setLive(false,'이 브라우저는 실시간이 안 돼요. 크롬으로 열어 주세요');return}
-  es=new EventSource(API+'/sse?since=all');
-  es.onopen=()=>setLive(true,'실시간으로 보는 중');
-  es.onmessage=e=>handle(e.data);
-  es.addEventListener('open',e=>handle(e.data));
-  es.onerror=()=>setLive(false,'다시 연결하는 중…');
+function connect(tries=0){
+  if(!window.mqtt){
+    if(tries<20){setTimeout(()=>connect(tries+1),300);return}
+    setLive(false,'연결이 안 돼요. 새로고침해 주세요');return;
+  }
+  client=mqtt.connect(BROKER,{clientId:'og_'+rid(),reconnectPeriod:2000,connectTimeout:8000,clean:true});
+  client.on('connect',()=>{client.subscribe(BASE+'/#',{qos:1});setLive(true,'실시간으로 보는 중')});
+  client.on('reconnect',()=>setLive(false,'다시 연결하는 중…'));
+  client.on('offline',()=>setLive(false,'다시 연결하는 중…'));
+  client.on('message',(t,m)=>onMsg(t,m));
 }
 connect();
-setTimeout(()=>{first=false},2500);
+setTimeout(()=>{first=false},3000);
 render();
+
+function pub(topic,payload){
+  return new Promise((ok,no)=>{
+    if(!client||!client.connected){no(new Error('offline'));return}
+    const to=setTimeout(()=>no(new Error('timeout')),8000);
+    client.publish(BASE+'/'+topic,payload,{qos:1,retain:true},err=>{clearTimeout(to);err?no(err):ok()});
+  });
+}
 
 /* 이름 고르기 */
 function drawWho(){
@@ -239,10 +239,10 @@ async function send(){
   if(!text){box.focus();return}
   btn.disabled=true; btn.textContent='올리는 중…'; $('hint').className='hint';
   try{
-    await post({k:'q',id:rid(),t:text,n:me,d:dev});
+    await pub('q/'+rid(),JSON.stringify({t:text.slice(0,400),n:me,d:dev,ts:Date.now()/1000}));
     box.value=''; try{localStorage.removeItem('ogqna-draft')}catch(e){}
     $('hint').textContent='올렸어요! 모두의 화면에 떴어요.';
-    if(document.body.classList.contains('writing'))document.body.classList.remove('writing');
+    document.body.classList.remove('writing');
   }catch(e){
     $('hint').textContent='안 올라갔어요. 인터넷 확인하고 한 번 더 눌러 주세요.'; $('hint').className='hint err';
   }
@@ -256,12 +256,15 @@ $('qtext').addEventListener('input',e=>store.set('ogqna-draft',e.target.value));
 /* 공감·답변 완료·지우기 */
 function onAct(e){
   const b=e.target.closest('[data-a]'); if(!b)return;
-  const id=b.closest('.q').dataset.id, q=Q.get(id); if(!q)return;
-  const a=b.dataset.a; let ev;
-  if(a==='like')ev={k:'like',id,d:dev,v:!q.likes.has(dev)};
-  if(a==='done')ev={k:'done',id,v:!q.done};
-  if(a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요?';setTimeout(()=>{b.dataset.sure='';b.textContent='지우기'},3000);return}ev={k:'del',id,d:dev}}
-  post(ev).catch(()=>toast('안 됐어요. 한 번 더 눌러 주세요'));
+  const id=b.closest('.q').dataset.id; if(!Q.has(id))return;
+  const a=b.dataset.a; let p;
+  if(a==='like')p=pub('l/'+id+'/'+dev,likesOf(id).has(dev)?'':'1');
+  if(a==='done')p=pub('d/'+id,D.get(id)?'0':'1');
+  if(a==='del'){
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요?';setTimeout(()=>{b.dataset.sure='';b.textContent='지우기'},3000);return}
+    p=pub('q/'+id,'');
+  }
+  p&&p.catch(()=>toast('안 됐어요. 한 번 더 눌러 주세요'));
 }
 $('list').addEventListener('click',onAct);
 $('doneList').addEventListener('click',onAct);
@@ -291,9 +294,9 @@ async function copy(text,ok){
 }
 $('linkBtn').addEventListener('click',()=>copy(link,'링크 복사했어요. 단톡·구글밋 채팅에 붙여 넣으세요'));
 $('copyBtn').addEventListener('click',()=>{
-  const all=[...Q.values()].filter(q=>!q.gone).sort((a,b)=>a.ts-b.ts);
+  const all=[...Q.values()].sort((a,b)=>a.ts-b.ts);
   if(!all.length){toast('아직 질문이 없어요');return}
-  const text=all.map((q,i)=>`Q${i+1}. ${q.t}\n— ${q.n||'이름 없이'} · ${timeOf(q.ts)}${q.likes.size?` · 공감 ${q.likes.size}`:''}${q.done?' · 답변 완료':''}`).join('\n\n');
+  const text=all.map((q,i)=>{const n=likesOf(q.id).size;return `Q${i+1}. ${q.t}\n— ${q.n||'이름 없이'} · ${timeOf(q.ts)}${n?` · 공감 ${n}`:''}${D.get(q.id)?' · 답변 완료':''}`}).join('\n\n');
   copy(text,`질문 ${all.length}개 복사했어요`);
 });
 }
